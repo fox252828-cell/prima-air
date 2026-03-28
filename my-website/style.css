@@ -1,0 +1,251 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:sans-serif;
+    background:linear-gradient(180deg,#050b18,#0a1a33);
+    color:#fff;
+}
+
+/* ===== 导航 ===== */
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 10%;
+    z-index:999;
+    transition:0.3s;
+}
+nav.scrolled{
+    background:rgba(0,0,0,0.7);
+}
+
+/* ===== 首页视频 ===== */
+.banner{
+    height:100vh;
+    position:relative;
+}
+.banner video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:1.5s;
+}
+.banner video.active{
+    opacity:1;
+}
+
+/* 遮罩 */
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+/* 标题 */
+.hero{
+    position:absolute;
+    top:35%;
+    left:10%;
+}
+.hero h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+/* 下载按钮（首页） */
+.download-btn{
+    padding:16px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:#fff;
+    cursor:pointer;
+}
+
+/* ===== 悬浮下载按钮（高级版🔥） ===== */
+.floating-download{
+    position:fixed;
+    right:30px;
+    bottom:40px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    z-index:999;
+    box-shadow:0 10px 40px rgba(0,114,255,0.6);
+    transition:0.3s;
+}
+.floating-download:hover{
+    transform:scale(1.1);
+}
+.floating-download span{
+    font-size:16px;
+    font-weight:bold;
+}
+.floating-download small{
+    font-size:12px;
+    opacity:0.8;
+}
+
+/* ===== 区块 ===== */
+.section{
+    padding:100px 10%;
+}
+
+/* ===== 玻璃风 ===== */
+.glass{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border-radius:12px;
+    padding:40px;
+}
+
+/* ===== 分屏 ===== */
+.split{
+    display:flex;
+    gap:50px;
+    align-items:center;
+}
+.split-text{
+    flex:1;
+}
+.split-video{
+    flex:1;
+}
+.split-video video{
+    width:100%;
+    border-radius:10px;
+}
+
+/* ===== 数据 ===== */
+.stats{
+    display:flex;
+    justify-content:space-around;
+    text-align:center;
+}
+.stat h2{
+    font-size:50px;
+    color:#00c6ff;
+}
+
+/* ===== 卡片 ===== */
+.cards{
+    display:flex;
+    gap:20px;
+    margin-top:40px;
+}
+.card{
+    flex:1;
+    padding:30px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.05);
+}
+
+/* ===== 背景视频 ===== */
+.bg-video{
+    position:relative;
+    height:400px;
+}
+.bg-video video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.bg-video .overlay{
+    background:rgba(0,0,0,0.6);
+}
+.bg-video h2{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:40px;
+}
+
+/* ===== 新闻模块（重点优化🔥） ===== */
+
+/* 左文字 */
+.news-text{
+    flex:1;
+    padding-right:40px;
+}
+.news-text p{
+    line-height:2.1;
+    margin-bottom:14px;
+    font-size:17px;
+    opacity:0.9;
+}
+
+/* 右图片 */
+.news-images{
+    flex:1.7;
+    position:relative;
+    width:100%;
+    padding-top:50%;   /* 稍微扁一点 */
+    overflow:hidden;
+    border-radius:12px;
+}
+
+/* 图片轮播 */
+.news-images img{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:1s;
+    transform:scale(1.05);
+}
+.news-images img.active{
+    opacity:1;
+}
+
+/* ===== 手机适配 ===== */
+@media(max-width:768px){
+
+    .split{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .cards{
+        flex-direction:column;
+    }
+
+    .hero h2{
+        font-size:32px;
+    }
+
+    .news-text{
+        padding-right:0;
+    }
+
+    .news-images{
+        margin-top:25px;
+        padding-top:56.25%;
+    }
+
+    .floating-download{
+        width:90px;
+        height:90px;
+        right:15px;
+        bottom:20px;
+    }
+
+}
